@@ -1,0 +1,8 @@
+build/
+report/*.html
+__pycache__/
+
+synth/out/*.json
+synth/out/*.config
+*.vcd
+obj_dir/

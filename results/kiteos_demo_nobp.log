@@ -1,0 +1,102 @@
+
+  _  ___ _        ___  ___
+ | |/ (_) |_ ___ / _ \/ __|
+ | ' <| |  _/ -_) (_) \__ \
+ |_|\_\_|\__\___|\___/|___/   gate-to-OS stack
+
+KiteOS 1.0 on Kite RV32IM -- 5-stage pipeline, BTB, M/U privilege
+[boot] misa=0x40101100 (RV32IMU) hart 0
+[boot] RAM 128 KiB @ 0x80000000, kernel image 0x80000000-0x80004a50
+[boot] user image @ 0x80010000: 13 programs, 8 task slots x 4 KiB
+[boot] timer tick 20000 cycles, UART RX interrupt on; starting sh (pid 1)
+
+KiteOS shell. Type 'help'.
+kite$ apps
+  sh         the shell
+  idle       idle loop (pid 0)
+  hello      hello world from user mode
+  primes     sieve of Eratosthenes up to N (default 3000)
+  fib        recursive Fibonacci(N) (default 18)
+  matmul     12x12 integer matrix multiply
+  bench      CPU micro-benchmarks with CPI + pipeline counters
+  spinner    background task: prints every N ticks
+  hog        CPU hog for N ticks (shows preemption)
+  prodcons   producer/consumer over kernel channels
+  consumer   (spawned by prodcons)
+  attack     tries to break isolation; the kernel must stop it
+  sysinfo    kernel statistics
+kite$ hello 42
+Hello from user mode! pid=2 arg=42, my stack is at 0x80019fd8
+kite$ spinner 3 &
+[3] spinner started in background
+kite$ ps
+  PID  PPID  STATE    WAIT   SLOT  TICKS  SCHED  NAME
+    0     0  ready    -        -1      0      4  idle
+    1     0  run      -         0      6      7  sh
+    3     1  sleep    timer     1      1      2  spinner
+kite$ hog 40
+[spinner pid 3] tick 1/3 at uptime 18
+[spinner pid 3] tick 2/3 at uptime 28
+[spinner pid 3] tick 3/3 at uptime 38
+[hog pid 4] spun for 40 ticks (3657 uptime() calls); scheduled in 4 times while sharing the CPU
+kite$ primes 3000
+430 primes <= 3000, largest 2999   [89552 cycles]
+kite$ fib 18
+fib(18) = 2584   [124123 cycles, 100492 instructions, CPI 1.235]
+kite$ matmul
+matmul 12x12: checksum 20592   [6541 cycles, 6168 instructions, CPI 1.060]
+kite$ bench
+kernel   cycles  instret    CPI  mispred  ld-use  div-stall   description
+alu        4240     3295  1.28      436      37          0   dependent ALU ops (forwarding)
+loop       2662     1804  1.47      414      15          0   counted loop (BTB-friendly)
+branch     5254     4390  1.19      417      15          0   random branches (mispredicts)
+mem        3914     2930  1.33      477      15          0   pointer chasing (load-use)
+mul        3844     2899  1.32      436      37          0   multiply (1-cycle)
+div        4468      908  4.92      115      15       3300   divide (iterative, 33 cycles)
+call      11237     9097  1.23     1055      15          0   recursive calls (jal/jalr)
+total     35619    25323  1.406   (includes timer interrupts / scheduling)
+kite$ prodcons 20
+[producer pid 9] started consumer pid 10, sending 1..20 over channel 0
+[consumer pid 10] received 20 values, sum = 210
+[producer] consumer reported 210 (expected 210) -> OK
+kite$ attack
+attack: launching 5 isolation attacks, each in its own task
+  [1] read kernel memory (0x80000100)                
+[kernel] pid 12 (attack) killed: load access fault at pc=0x80011870 (mtval=0x80000100)
+-> BLOCKED (status -105)
+  [2] write another task's stack slot                
+[kernel] pid 13 (attack) killed: store access fault at pc=0x80011858 (mtval=0x80018040)
+-> BLOCKED (status -107)
+  [3] write the machine trap vector CSR (mtvec)      
+[kernel] pid 14 (attack) killed: illegal instruction at pc=0x80011864 (mtval=0x30501073)
+-> BLOCKED (status -102)
+  [4] jump into kernel code                          
+[kernel] pid 15 (attack) killed: instruction access fault at pc=0x80000000 (mtval=0x80000000)
+-> BLOCKED (status -101)
+  [5] write the kernel through the write() syscall pointer check -> BLOCKED (status 14)
+attack: 5/5 attacks blocked, kernel still alive
+kite$ sysinfo
+misa          0x40101100
+hart          0
+RAM           128 KiB
+kernel end    0x80004a50
+tick          20000 cycles
+uptime        97 ticks
+tasks created 17
+ctx switches  69
+syscalls      4060
+timer irqs    97
+uart irqs     36
+faults        4
+kite$ perf
+mcycle      2063140
+minstret    1499167
+CPI         1.376
+mispredicts 214245   load-use stalls 65567   divider stalls 5148
+kite$ echo gate-to-OS: done
+gate-to-OS: done
+kite$ halt
+bye
+
+[kernel] halt(0): uptime 101 ticks, 76 context switches, 4143 syscalls, 101 timer irqs, 47 uart irqs, 4 faults
+[kernel] cpu: 2114651 cycles, 1535377 instructions retired

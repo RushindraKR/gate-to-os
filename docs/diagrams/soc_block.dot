@@ -1,0 +1,30 @@
+digraph soc {
+  rankdir=LR; splines=spline; nodesep=0.35; ranksep=0.6;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, fillcolor="#eef3fb", color="#3c6eb4"];
+  edge [fontname="Helvetica", fontsize=9, color="#555555"];
+  subgraph cluster_soc {
+    label="kite_soc"; fontname="Helvetica-Bold"; fontsize=13; style="rounded"; color="#888888";
+    subgraph cluster_cpu {
+      label="kite_core  (RV32IM_Zicsr, M+U modes)"; fontsize=11; style="rounded,filled"; fillcolor="#f7f9fd"; color="#3c6eb4";
+      IF  [label="IF\nPC + BTB\n(64-entry, 2-bit)"];
+      ID  [label="ID\ndecode\nregfile 31x32"];
+      EX  [label="EX\nALU / MUL / DIV\nbranch resolve\nbase-bounds check"];
+      MEM [label="MEM\ncommit point\nCSR + traps + IRQ"];
+      WB  [label="WB\nload align\nretire"];
+      IF -> ID -> EX -> MEM -> WB;
+    }
+    RAM   [label="RAM 128 KiB\ndual-port BRAM\n0x8000_0000", fillcolor="#fff4d6", color="#b58b00"];
+    DEC   [label="address\ndecoder\n+ fault", shape=diamond, fillcolor="#f2f2f2", color="#666666"];
+    CLINT [label="CLINT\nmtime / mtimecmp / msip\n0x0200_0000", fillcolor="#e6f4ea", color="#2e7d32"];
+    UART  [label="UART 8N1\n16-B TX/RX FIFOs\n0x1000_0000", fillcolor="#e6f4ea", color="#2e7d32"];
+    SYS   [label="SYSCON\nLEDs / switches / sim-exit\n0x1000_1000", fillcolor="#e6f4ea", color="#2e7d32"];
+  }
+  PINS [label="tx / rx pins\nLEDs, switches", shape=plaintext, style=""];
+  IF  -> RAM [label="instr port (A)", dir=both];
+  MEM -> DEC [label="data bus"];
+  DEC -> RAM [label="port B"];
+  DEC -> CLINT; DEC -> UART; DEC -> SYS;
+  CLINT -> MEM [label="MTI / MSI", color="#c62828", fontcolor="#c62828", style=dashed];
+  UART  -> MEM [label="MEI (rx)", color="#c62828", fontcolor="#c62828", style=dashed];
+  UART -> PINS; SYS -> PINS;
+}

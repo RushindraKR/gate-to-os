@@ -1,0 +1,23 @@
+
+18. Printing statistics.
+
+=== ulx3s_top ===
+
+   Number of wires:               8944
+   Number of wire bits:          27539
+   Number of public wires:        8944
+   Number of public wire bits:   27539
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              12007
+     CCU2C                         699
+     DP16KD                        131
+     EHXPLLL                         1
+     L6MUX21                       692
+     LUT4                         6793
+     MULT18X18D                      4
+     PFUMX                        1798
+     TRELLIS_DPR16X4                48
+     TRELLIS_FF                   1841
+

@@ -1,0 +1,198 @@
+
+15. Printing statistics.
+
+=== $paramod\kite_bpu\ENABLE=s32'00000000000000000000000000000001 ===
+
+   Number of wires:               8248
+   Number of wire bits:          11774
+   Number of public wires:         332
+   Number of public wire bits:    3858
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              11659
+     $_AND_                       1974
+     $_DFFE_PP_                   3648
+     $_DFF_P_                       64
+     $_MUX_                       3549
+     $_NAND_                      2161
+     $_NOR_                         27
+     $_NOT_                         23
+     $_OR_                         203
+     $_XNOR_                        10
+
+=== kite_alu ===
+
+   Number of wires:               1219
+   Number of wire bits:           1315
+   Number of public wires:           4
+   Number of public wire bits:     100
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1247
+     $_AND_                        339
+     $_MUX_                        256
+     $_NAND_                       447
+     $_NOR_                         12
+     $_NOT_                         45
+     $_OR_                         127
+     $_XNOR_                         2
+     $_XOR_                         19
+
+=== kite_core ===
+
+   Number of wires:               3629
+   Number of wire bits:           5568
+   Number of public wires:         155
+   Number of public wire bits:    2089
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               4619
+     $_AND_                        834
+     $_DFFE_PN_                    313
+     $_DFFE_PP_                    359
+     $_DFF_P_                       32
+     $_MUX_                        657
+     $_NAND_                      1498
+     $_NOR_                         81
+     $_NOT_                        262
+     $_OR_                         252
+     $_SDFFCE_PP0N_                  1
+     $_SDFFCE_PP0P_                  2
+     $_SDFFCE_PP1P_                  1
+     $_SDFFE_PP0N_                   1
+     $_SDFFE_PP0P_                   1
+     $_SDFF_PP0_                     2
+     $_XNOR_                       187
+     $_XOR_                        130
+     $paramod\kite_bpu\ENABLE=s32'00000000000000000000000000000001      1
+     kite_alu                        1
+     kite_csr                        1
+     kite_decode                     1
+     kite_muldiv                     1
+     kite_regfile                    1
+
+=== kite_csr ===
+
+   Number of wires:               2630
+   Number of wire bits:           3650
+   Number of public wires:          56
+   Number of public wire bits:    1076
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               3190
+     $_AND_                        933
+     $_MUX_                        312
+     $_NAND_                       994
+     $_NOR_                         85
+     $_NOT_                         48
+     $_OR_                          85
+     $_SDFFE_PP0P_                 290
+     $_SDFFE_PP1P_                   4
+     $_SDFF_PP0_                   224
+     $_XNOR_                        61
+     $_XOR_                        154
+
+=== kite_decode ===
+
+   Number of wires:                238
+   Number of wire bits:            486
+   Number of public wires:          32
+   Number of public wire bits:     280
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                262
+     $_AND_                         89
+     $_MUX_                          2
+     $_NAND_                       106
+     $_NOR_                         29
+     $_NOT_                         19
+     $_OR_                          16
+     $_XNOR_                         1
+
+=== kite_muldiv ===
+
+   Number of wires:               8206
+   Number of wire bits:           8561
+   Number of public wires:          24
+   Number of public wire bits:     374
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               8390
+     $_AND_                       1435
+     $_DFFE_PP_                     99
+     $_MUX_                         66
+     $_NAND_                      3901
+     $_NOR_                        104
+     $_NOT_                         55
+     $_OR_                         266
+     $_SDFFCE_PN0P_                 37
+     $_SDFFCE_PN1P_                  1
+     $_SDFFE_PP0N_                   1
+     $_SDFF_PP0_                     1
+     $_XNOR_                       184
+     $_XOR_                       2240
+
+=== kite_regfile ===
+
+   Number of wires:               2259
+   Number of wire bits:           3356
+   Number of public wires:          40
+   Number of public wire bits:    1137
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               3275
+     $_AND_                        185
+     $_DFFE_PP_                    992
+     $_MUX_                       1920
+     $_NAND_                        20
+     $_NOR_                         14
+     $_NOT_                          9
+     $_OR_                         132
+     $_XNOR_                         3
+
+=== design hierarchy ===
+
+   kite_core                         1
+     $paramod\kite_bpu\ENABLE=s32'00000000000000000000000000000001      1
+     kite_alu                        1
+     kite_csr                        1
+     kite_decode                     1
+     kite_muldiv                     1
+     kite_regfile                    1
+
+   Number of wires:              26429
+   Number of wire bits:          34710
+   Number of public wires:         643
+   Number of public wire bits:    8914
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              32636
+     $_AND_                       5789
+     $_DFFE_PN_                    313
+     $_DFFE_PP_                   5098
+     $_DFF_P_                       96
+     $_MUX_                       6762
+     $_NAND_                      9127
+     $_NOR_                        352
+     $_NOT_                        461
+     $_OR_                        1081
+     $_SDFFCE_PN0P_                 37
+     $_SDFFCE_PN1P_                  1
+     $_SDFFCE_PP0N_                  1
+     $_SDFFCE_PP0P_                  2
+     $_SDFFCE_PP1P_                  1
+     $_SDFFE_PP0N_                   2
+     $_SDFFE_PP0P_                 291
+     $_SDFFE_PP1P_                   4
+     $_SDFF_PP0_                   227
+     $_XNOR_                       448
+     $_XOR_                       2543
+

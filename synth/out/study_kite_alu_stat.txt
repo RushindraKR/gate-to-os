@@ -1,0 +1,24 @@
+
+9. Printing statistics.
+
+=== kite_alu ===
+
+   Number of wires:               1253
+   Number of wire bits:           1349
+   Number of public wires:           4
+   Number of public wire bits:     100
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1281
+     AOI21                         263
+     INV                            99
+     MUX2                           23
+     NAND2                         348
+     NOR2                          249
+     OAI21                         236
+     XNOR2                          37
+     XOR2                           26
+
+   Chip area for module '\kite_alu': 6360.000000
+

@@ -1,0 +1,32 @@
+
+6. Executing LTP pass (find longest path).
+
+Longest topological path in kite_alu (length=27):
+    0: \b [0]
+    1: $auto$alumacc.cc:485:replace_alu$1782.BB [0] (via $auto$simplemap.cc:38:simplemap_not$4073)
+    2: $auto$alumacc.cc:485:replace_alu$1782.X [0] (via $auto$simplemap.cc:75:simplemap_bitop$4169)
+    3: $auto$alumacc.cc:485:replace_alu$1782.CO [0] (via $auto$simplemap.cc:75:simplemap_bitop$5383)
+    4: $techmap$auto$alumacc.cc:485:replace_alu$1782.lcu.$and$/usr/bin/../share/yosys/techmap.v:240$3580_Y (via $auto$simplemap.cc:75:simplemap_bitop$5232)
+    5: $auto$alumacc.cc:485:replace_alu$1782.CO [1] (via $auto$simplemap.cc:75:simplemap_bitop$5384)
+    6: $techmap$auto$alumacc.cc:485:replace_alu$1782.lcu.$and$/usr/bin/../share/yosys/techmap.v:240$3628_Y (via $auto$simplemap.cc:75:simplemap_bitop$5216)
+    7: $auto$alumacc.cc:485:replace_alu$1782.CO [3] (via $auto$simplemap.cc:75:simplemap_bitop$5400)
+    8: $techmap$auto$alumacc.cc:485:replace_alu$1782.lcu.$and$/usr/bin/../share/yosys/techmap.v:240$3652_Y (via $auto$simplemap.cc:75:simplemap_bitop$5208)
+    9: $auto$alumacc.cc:485:replace_alu$1782.CO [7] (via $auto$simplemap.cc:75:simplemap_bitop$5408)
+   10: $techmap$auto$alumacc.cc:485:replace_alu$1782.lcu.$and$/usr/bin/../share/yosys/techmap.v:240$3664_Y (via $auto$simplemap.cc:75:simplemap_bitop$5204)
+   11: $auto$alumacc.cc:485:replace_alu$1782.CO [15] (via $auto$simplemap.cc:75:simplemap_bitop$5412)
+   12: $techmap$auto$alumacc.cc:485:replace_alu$1782.lcu.$and$/usr/bin/../share/yosys/techmap.v:248$3673_Y (via $auto$simplemap.cc:75:simplemap_bitop$5175)
+   13: $auto$alumacc.cc:485:replace_alu$1782.CO [23] (via $auto$simplemap.cc:75:simplemap_bitop$5415)
+   14: $techmap$auto$alumacc.cc:485:replace_alu$1782.lcu.$and$/usr/bin/../share/yosys/techmap.v:248$3682_Y (via $auto$simplemap.cc:75:simplemap_bitop$5172)
+   15: $auto$alumacc.cc:485:replace_alu$1782.CO [27] (via $auto$simplemap.cc:75:simplemap_bitop$5418)
+   16: $techmap$auto$alumacc.cc:485:replace_alu$1782.lcu.$and$/usr/bin/../share/yosys/techmap.v:248$3703_Y (via $auto$simplemap.cc:75:simplemap_bitop$5165)
+   17: $auto$alumacc.cc:485:replace_alu$1782.CO [29] (via $auto$simplemap.cc:75:simplemap_bitop$5249)
+   18: $techmap$auto$alumacc.cc:485:replace_alu$1782.lcu.$and$/usr/bin/../share/yosys/techmap.v:248$3748_Y (via $auto$simplemap.cc:75:simplemap_bitop$5382)
+   19: $auto$alumacc.cc:485:replace_alu$1782.CO [30] (via $auto$simplemap.cc:75:simplemap_bitop$5440)
+   20: $auto$alumacc.cc:485:replace_alu$1782.Y [31] (via $auto$simplemap.cc:75:simplemap_bitop$4071)
+   21: $procmux$1770.B [192] (via $auto$simplemap.cc:75:simplemap_bitop$3473)
+   22: $procmux$1770.B_AND_S [192] (via $auto$simplemap.cc:75:simplemap_bitop$4471)
+   23: $auto$simplemap.cc:117:simplemap_reduce$4599 [3] (via $auto$simplemap.cc:126:simplemap_reduce$4603)
+   24: $auto$simplemap.cc:117:simplemap_reduce$4605 [1] (via $auto$simplemap.cc:126:simplemap_reduce$4607)
+   25: $auto$simplemap.cc:117:simplemap_reduce$4608 (via $auto$simplemap.cc:126:simplemap_reduce$4609)
+   26: $procmux$1770.Y_B [0] (via $auto$simplemap.cc:126:simplemap_reduce$4611)
+   27: \y [0] (via $auto$simplemap.cc:267:simplemap_mux$4247)

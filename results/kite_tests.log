@@ -1,0 +1,8 @@
+  PASS  hello        after 1970 cycles, 1473 instructions retired (CPI 1.337)  uart: "Hello from Kite RV32IM!"
+        (golden ISS agrees)
+  PASS  irq_timer    after 19074 cycles, 4697 instructions retired (CPI 4.061)  
+  PASS  priv_umode   after 265 cycles, 155 instructions retired (CPI 1.710)  
+        (golden ISS agrees)
+  PASS  uart_irq     after 21033 cycles, 20824 instructions retired (CPI 1.010)  uart: "Kite!"
+  PASS  wave_demo    after 87 cycles, 31 instructions retired (CPI 2.806)  
+kite tests: 5 passed, 0 failed

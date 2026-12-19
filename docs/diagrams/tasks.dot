@@ -1,0 +1,18 @@
+digraph tasks {
+  rankdir=LR; nodesep=0.5;
+  node [shape=ellipse, style=filled, fontname="Helvetica", fontsize=11, fillcolor="#eef3fb", color="#3c6eb4"];
+  edge [fontname="Helvetica", fontsize=9];
+  unused [label="UNUSED", fillcolor="#eeeeee", color="#888888"];
+  ready  [label="READY"];
+  run    [label="RUNNING\n(U-mode)", fillcolor="#d9ead3", color="#2e7d32"];
+  sleep  [label="SLEEPING\n(timer)"];
+  blk    [label="BLOCKED\n(uart / child / chan)"];
+  unused -> ready [label="spawn()"];
+  ready -> run    [label="schedule()"];
+  run -> ready    [label="timer tick / yield()"];
+  run -> sleep    [label="sleep(n)"];
+  run -> blk      [label="read() / spawn(WAIT)\n/ recv()"];
+  sleep -> ready  [label="tick >= wake"];
+  blk -> ready    [label="RX irq / child exit\n/ send()"];
+  run -> unused   [label="exit() / fault -> killed", color="#c62828", fontcolor="#c62828"];
+}

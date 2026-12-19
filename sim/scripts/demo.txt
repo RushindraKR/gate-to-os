@@ -1,0 +1,15 @@
+apps
+hello 42
+spinner 3 &
+ps
+hog 40
+primes 3000
+fib 18
+matmul
+bench
+prodcons 20
+attack
+sysinfo
+perf
+echo gate-to-OS: done
+halt

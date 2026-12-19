@@ -1,0 +1,23 @@
+
+9. Printing statistics.
+
+=== rca32 ===
+
+   Number of wires:                308
+   Number of wire bits:            433
+   Number of public wires:         166
+   Number of public wire bits:     291
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                175
+     AOI21                          16
+     INV                            16
+     NAND2                          46
+     NOR2                           17
+     OAI21                          16
+     XNOR2                          48
+     XOR2                           16
+
+   Chip area for module '\rca32': 988.000000
+

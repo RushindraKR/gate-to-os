@@ -1,0 +1,23 @@
+
+9. Printing statistics.
+
+=== ks_adder32 ===
+
+   Number of wires:               1895
+   Number of wire bits:           2372
+   Number of public wires:        1652
+   Number of public wire bits:    2129
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                276
+     AOI21                          36
+     INV                            44
+     NAND2                          58
+     NOR2                           32
+     OAI21                          43
+     XNOR2                          49
+     XOR2                           14
+
+   Chip area for module '\ks_adder32': 1426.000000
+

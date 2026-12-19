@@ -1,0 +1,58 @@
+[synth] 1/5 core -> generic gate library
+[synth]       Number of cells:              31264
+[synth]         $_AND_                       4643
+[synth]         $_DFFE_PN_                    303
+[synth]         $_DFFE_PP_                   5006
+[synth]         $_DFF_P_                      116
+[synth]         $_MUX_                       8065
+[synth]         $_NAND_                      7524
+[synth]         $_NOR_                        383
+[synth]         $_NOT_                        395
+[synth]         $_OR_                        1097
+[synth]         $_SDFFCE_PN0P_                101
+[synth]         $_SDFFCE_PN1P_                  2
+[synth]         $_SDFFCE_PP0N_                  1
+[synth]         $_SDFFCE_PP0P_                  2
+[synth]         $_SDFFCE_PP1P_                  1
+[synth]         $_SDFFE_PN0N_                   2
+[synth]         $_SDFFE_PP0P_                 291
+[synth]         $_SDFFE_PP1P_                   4
+[synth]         $_SDFF_PP0_                   227
+[synth]         $_XNOR_                       640
+[synth]         $_XOR_                       2461
+[synth]    Longest topological path in kite_core (length=139):
+[synth] 2/5 core -> kite_cells.lib (transistor-count area)
+[synth]       Number of cells:              48035
+[synth]         AOI21                        8291
+[synth]         DFF                          6056
+[synth]         INV                          2758
+[synth]         MUX2                         2393
+[synth]         NAND2                       10173
+[synth]         NOR2                         8776
+[synth]         OAI21                        6463
+[synth]         XNOR2                        1962
+[synth]         XOR2                         1163
+[synth]       Chip area for module '\kite_core': 368896.000000
+[synth] 3/5 per-module breakdown (hierarchical, generic gates)
+[synth] 4/5 ALU / adder study
+[synth]    kite_alu: 1281 cells, 6360 transistors, structural logic depth 27 gates
+[synth]    gate_alu: 1125 cells, 5606 transistors, structural logic depth 32 gates
+[synth]    ks_adder32: 276 cells, 1426 transistors, structural logic depth 12 gates
+[synth]    rca32: 175 cells, 988 transistors, structural logic depth 65 gates
+[synth] 5/5 FPGA mapping
+[synth]    ice40 core SB_CARRY: 1176
+[synth]    ice40 core SB_DFF: 109
+[synth]    ice40 core SB_DFFE: 895
+[synth]    ice40 core SB_DFFESR: 335
+[synth]    ice40 core SB_DFFESS: 71
+[synth]    ice40 core SB_DFFSR: 227
+[synth]    ice40 core SB_LUT4: 5202
+[synth]    ice40 core SB_MAC16: 4
+[synth]    ice40 core SB_RAM40_4K: 10
+[synth]    ecp5 soc CCU2C: 699
+[synth]    ecp5 soc DP16KD: 131
+[synth]    ecp5 soc LUT4: 6793
+[synth]    ecp5 soc MULT18X18D: 4
+[synth]    ecp5 soc TRELLIS_DPR16X4: 48
+[synth]    ecp5 soc TRELLIS_FF: 1841
+[synth] done

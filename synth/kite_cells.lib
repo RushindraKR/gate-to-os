@@ -1,0 +1,32 @@
+/* kite_cells.lib -- tiny teaching standard-cell library for the Kite flow.
+ * area = static-CMOS transistor count (no timing tables: logic depth is
+ * reported with yosys 'ltp', real timing comes from nextpnr). Used by yosys/abc to map the CPU
+ * onto exactly the gate set of rtl/gates/cells.v. */
+library(kite_cells) {
+  
+  time_unit : "1ns";
+  capacitive_load_unit (1, pf);
+  default_input_pin_cap : 1.0;
+  cell(BUF)   { area : 4;  pin(A) { direction : input; }
+                pin(Y) { direction : output; function : "A"; } }
+  cell(INV)   { area : 2;  pin(A) { direction : input; }
+                pin(Y) { direction : output; function : "A'"; } }
+  cell(NAND2) { area : 4;  pin(A) { direction : input; } pin(B) { direction : input; }
+                pin(Y) { direction : output; function : "(A*B)'"; } }
+  cell(NOR2)  { area : 4;  pin(A) { direction : input; } pin(B) { direction : input; }
+                pin(Y) { direction : output; function : "(A+B)'"; } }
+  cell(AOI21) { area : 6;  pin(A) { direction : input; } pin(B) { direction : input; } pin(C) { direction : input; }
+                pin(Y) { direction : output; function : "((A*B)+C)'"; } }
+  cell(OAI21) { area : 6;  pin(A) { direction : input; } pin(B) { direction : input; } pin(C) { direction : input; }
+                pin(Y) { direction : output; function : "((A+B)*C)'"; } }
+  cell(XOR2)  { area : 8;  pin(A) { direction : input; } pin(B) { direction : input; }
+                pin(Y) { direction : output; function : "(A^B)"; } }
+  cell(XNOR2) { area : 8;  pin(A) { direction : input; } pin(B) { direction : input; }
+                pin(Y) { direction : output; function : "(A^B)'"; } }
+  cell(MUX2)  { area : 12; pin(A) { direction : input; } pin(B) { direction : input; } pin(S) { direction : input; }
+                pin(Y) { direction : output; function : "(A*S')+(B*S)"; } }
+  cell(DFF)   { area : 24; ff(IQ, IQN) { next_state : "D"; clocked_on : "C"; }
+                pin(C) { direction : input; clock : true; }
+                pin(D) { direction : input; }
+                pin(Q) { direction : output; function : "IQ"; } }
+}

@@ -1,0 +1,23 @@
+
+12. Printing statistics.
+
+=== kite_core ===
+
+   Number of wires:               3163
+   Number of wire bits:          14712
+   Number of public wires:        3163
+   Number of public wire bits:   14712
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               8029
+     SB_CARRY                     1176
+     SB_DFF                        109
+     SB_DFFE                       895
+     SB_DFFESR                     335
+     SB_DFFESS                      71
+     SB_DFFSR                      227
+     SB_LUT4                      5202
+     SB_MAC16                        4
+     SB_RAM40_4K                    10
+

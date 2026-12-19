@@ -1,0 +1,33 @@
+digraph pipe {
+  rankdir=LR; splines=spline; nodesep=0.25; ranksep=0.5; newrank=true;
+  node [shape=box, style="filled", fontname="Helvetica", fontsize=10, fillcolor="#eef3fb", color="#3c6eb4"];
+  edge [fontname="Helvetica", fontsize=8, color="#444444"];
+  pc   [label="PC", fillcolor="#fff4d6"];
+  btb  [label="BTB\n64 x {tag,target,ctr}"];
+  imem [label="I-port\n(sync BRAM)", fillcolor="#fff4d6"];
+  ifid [label="IF/ID", shape=box, width=0.2, height=1.6, fillcolor="#cccccc"];
+  dec  [label="decode"];
+  rf   [label="regfile\n(write-through)"];
+  haz  [label="hazard unit\nload/CSR-use", fillcolor="#fde2e1", color="#c62828"];
+  idex [label="ID/EX", width=0.2, height=1.6, fillcolor="#cccccc"];
+  fwd  [label="forward\nmuxes"];
+  alu  [label="ALU\n(behavioural\nor gate-level)"];
+  md   [label="MUL 1-cyc\nDIV 33-cyc"];
+  br   [label="branch\ncompare +\nmispredict"];
+  chk  [label="misalign +\nbase/bounds"];
+  exmem[label="EX/MEM", width=0.2, height=1.6, fillcolor="#cccccc"];
+  csr  [label="CSR file\ntrap / IRQ / MRET", fillcolor="#fde2e1", color="#c62828"];
+  dmem [label="D-port\n(bus)", fillcolor="#fff4d6"];
+  memwb[label="MEM/WB", width=0.2, height=1.6, fillcolor="#cccccc"];
+  ld   [label="load align\n+ sign-ext"];
+  pc -> btb [arrowhead=none]; pc -> imem; imem -> ifid; ifid -> dec; dec -> rf; dec -> haz;
+  rf -> idex; dec -> idex; idex -> fwd; fwd -> alu; fwd -> md; fwd -> br; alu -> chk;
+  alu -> exmem; md -> exmem; chk -> exmem; exmem -> csr; exmem -> dmem; csr -> memwb; dmem -> ld; exmem -> memwb; memwb -> ld;
+  ld -> rf [label="write back", constraint=false, color="#2e7d32", fontcolor="#2e7d32"];
+  exmem -> fwd [label="MEM->EX fwd", constraint=false, color="#2e7d32", fontcolor="#2e7d32", style=dashed];
+  ld -> fwd [label="WB->EX fwd", constraint=false, color="#2e7d32", fontcolor="#2e7d32", style=dashed];
+  br -> pc [label="redirect (mispredict)", constraint=false, color="#c62828", fontcolor="#c62828"];
+  br -> btb [label="train", constraint=false, color="#888888", fontcolor="#888888", style=dotted];
+  csr -> pc [label="trap vector / mepc", constraint=false, color="#c62828", fontcolor="#c62828"];
+  haz -> pc [label="stall", constraint=false, color="#e69138", fontcolor="#e69138", style=dashed];
+}

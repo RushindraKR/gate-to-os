@@ -1,0 +1,2 @@
+gate-level equivalence: 22880 vectors, 0 errors -> PASS
+tests/unit/tb_gate_alu.v:49: $finish called at 22880000 (1ps)

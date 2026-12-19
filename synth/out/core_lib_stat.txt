@@ -1,0 +1,25 @@
+
+16. Printing statistics.
+
+=== kite_core ===
+
+   Number of wires:              42510
+   Number of wire bits:          50814
+   Number of public wires:         631
+   Number of public wire bits:    8930
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              48035
+     AOI21                        8291
+     DFF                          6056
+     INV                          2758
+     MUX2                         2393
+     NAND2                       10173
+     NOR2                         8776
+     OAI21                        6463
+     XNOR2                        1962
+     XOR2                         1163
+
+   Chip area for module '\kite_core': 368896.000000
+

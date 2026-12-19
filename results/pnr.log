@@ -1,0 +1,9 @@
+[pnr] nextpnr-ecp5 --85k --package CABGA381
+[pnr] 	              DP16KD:   131/  208    62%
+[pnr] 	          MULT18X18D:     4/  156     2%
+[pnr] 	             EHXPLLL:     1/    4    25%
+[pnr] 	          TRELLIS_FF:  1841/83640     2%
+[pnr] 	        TRELLIS_COMB:  8673/83640    10%
+[pnr] Max frequency for clock '$glbnet$clk': 15.59 MHz (FAIL at 20.00 MHz)
+[pnr] Max frequency for clock '$glbnet$clk': 24.68 MHz (PASS at 20.00 MHz)
+[pnr] bitstream: synth/out/kite_ulx3s.bit

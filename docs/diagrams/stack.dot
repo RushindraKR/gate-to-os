@@ -1,0 +1,12 @@
+digraph stack {
+  rankdir=BT; nodesep=0.2; ranksep=0.18;
+  node [shape=box, style="filled", fontname="Helvetica", fontsize=12, width=7.5, height=0.55, color="white"];
+  edge [style=invis];
+  g  [label="Gates      NAND / NOR / INV / XOR / MUX cells  ->  full adder, Kogge-Stone adder, barrel shifter, gate-level ALU", fillcolor="#cfd8dc"];
+  r  [label="RTL        Kite RV32IM_Zicsr 5-stage pipeline: forwarding, BTB, iterative divider, CSRs, precise traps", fillcolor="#b3e5fc"];
+  s  [label="SoC        128 KiB RAM, UART + FIFOs, CLINT timer, interrupts, SYSCON  |  synthesis to 31k gates, ECP5 FPGA", fillcolor="#c8e6c9"];
+  t  [label="Toolchain  kasm assembler, kiss golden ISS, rvgen random tests, clang/lld C flow, Verilator virtual board", fillcolor="#fff9c4"];
+  k  [label="Kernel     KiteOS: trap entry, preemptive RR scheduler, 17 syscalls, IRQ-driven UART, base/bounds isolation", fillcolor="#ffe0b2"];
+  u  [label="User       U-mode programs: shell, benchmarks, producer/consumer IPC, isolation attacks", fillcolor="#f8bbd0"];
+  g -> r -> s -> t -> k -> u;
+}

@@ -1,0 +1,20 @@
+digraph verif {
+  rankdir=LR; nodesep=0.3; ranksep=0.45;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, fillcolor="#eef3fb", color="#3c6eb4"];
+  edge [fontname="Helvetica", fontsize=9, color="#555555"];
+  gen  [label="rvgen.py\nconstrained-random\nprograms"];
+  rt   [label="riscv-tests\nrv32ui + rv32um\n(official)"];
+  kt   [label="Kite tests\npriv / irq / uart\n(kasm)"];
+  os   [label="KiteOS\nscripted shell\nsession"];
+  kasm [label="kasm / clang+lld", fillcolor="#fff9c4", color="#b58b00"];
+  iss  [label="kiss.py\ngolden ISS"];
+  rtl  [label="RTL\n(Icarus / Verilator)", fillcolor="#d9ead3", color="#2e7d32"];
+  gal  [label="RTL + gate ALU", fillcolor="#d9ead3", color="#2e7d32"];
+  net  [label="synthesized\ngate netlist", fillcolor="#d9ead3", color="#2e7d32"];
+  diff [label="trace diff\n(cosim.py)", shape=diamond, fillcolor="#fde2e1", color="#c62828"];
+  ok   [label="pass / fail\n(SYSCON exit)", shape=diamond, fillcolor="#fde2e1", color="#c62828"];
+  gen -> kasm; rt -> kasm; kt -> kasm; os -> kasm;
+  kasm -> iss; kasm -> rtl; kasm -> gal; kasm -> net;
+  iss -> diff; rtl -> diff;
+  rtl -> ok; gal -> ok; net -> ok;
+}

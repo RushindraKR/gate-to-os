@@ -1,0 +1,17 @@
+
+6. Executing LTP pass (find longest path).
+
+Longest topological path in ks_adder32 (length=12):
+    0: \b [1]
+    1: \g_lvl[0].g_node[2].g_black.u_p.a (via $auto$simplemap.cc:75:simplemap_bitop$1849)
+    2: \g_lvl[0].g_node[2].g_black.u_g.b (via $auto$simplemap.cc:75:simplemap_bitop$1987)
+    3: \g_lvl[1].g_node[2].g_black.u_g.a (via $auto$simplemap.cc:75:simplemap_bitop$1986)
+    4: \g_lvl[1].g_node[4].g_black.u_g.b (via $auto$simplemap.cc:75:simplemap_bitop$1890)
+    5: \g_lvl[2].g_node[4].g_black.u_g.a (via $auto$simplemap.cc:75:simplemap_bitop$1889)
+    6: \g_lvl[2].g_node[8].g_black.u_g.b (via $auto$simplemap.cc:75:simplemap_bitop$2158)
+    7: \g_lvl[3].g_node[16].g_black.u_pg.b (via $auto$simplemap.cc:75:simplemap_bitop$2157)
+    8: \g_lvl[3].g_node[16].g_black.u_g.b (via $auto$simplemap.cc:75:simplemap_bitop$2310)
+    9: \g_lvl[4].g_node[16].g_black.u_g.a (via $auto$simplemap.cc:75:simplemap_bitop$2309)
+   10: \g_lvl[4].g_node[32].g_black.u_g.b (via $auto$simplemap.cc:75:simplemap_bitop$2227)
+   11: \u_co.a (via $auto$simplemap.cc:75:simplemap_bitop$2226)
+   12: \cout (via $auto$simplemap.cc:75:simplemap_bitop$1847)

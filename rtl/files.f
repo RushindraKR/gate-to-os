@@ -1,0 +1,16 @@
++incdir+rtl/core
+rtl/gates/cells.v
+rtl/gates/adders.v
+rtl/gates/gate_alu.v
+rtl/core/kite_alu.v
+rtl/core/kite_regfile.v
+rtl/core/kite_decode.v
+rtl/core/kite_muldiv.v
+rtl/core/kite_csr.v
+rtl/core/kite_bpu.v
+rtl/core/kite_core.v
+rtl/soc/kite_fifo.v
+rtl/soc/kite_ram.v
+rtl/soc/kite_clint.v
+rtl/soc/kite_uart.v
+rtl/soc/kite_soc.v

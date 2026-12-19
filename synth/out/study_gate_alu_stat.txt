@@ -1,0 +1,24 @@
+
+9. Printing statistics.
+
+=== gate_alu ===
+
+   Number of wires:               2808
+   Number of wire bits:           3224
+   Number of public wires:        1715
+   Number of public wire bits:    2131
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1125
+     AOI21                         177
+     INV                           116
+     MUX2                           18
+     NAND2                         304
+     NOR2                          182
+     OAI21                         236
+     XNOR2                          81
+     XOR2                           11
+
+   Chip area for module '\gate_alu': 5606.000000
+
